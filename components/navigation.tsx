@@ -4,8 +4,10 @@ import Link from "next/link"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { usePathname } from "next/navigation"
-import { Menu, X } from "lucide-react"
+import { Menu, X, MessageCircle } from "lucide-react"
 import { useState } from "react"
+
+const WHATSAPP_URL = "https://wa.me/542615132147?text=Hola%20BEMEC%2C%20necesito%20una%20cotizaci%C3%B3n"
 
 export function Navigation() {
   const pathname = usePathname()
@@ -44,6 +46,12 @@ export function Navigation() {
               </Button>
             </Link>
           ))}
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+            <Button className="ml-2 bg-[#25D366] text-white hover:bg-[#20bd5a]">
+              <MessageCircle className="mr-2 h-4 w-4" />
+              WhatsApp
+            </Button>
+          </a>
         </div>
 
         {/* Mobile Menu Button */}
@@ -72,6 +80,17 @@ export function Navigation() {
                 </Button>
               </Link>
             ))}
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <Button className="w-full justify-start bg-[#25D366] text-base font-medium text-white hover:bg-[#20bd5a]">
+                <MessageCircle className="mr-2 h-4 w-4" />
+                WhatsApp
+              </Button>
+            </a>
           </div>
         </div>
       )}

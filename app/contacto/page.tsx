@@ -4,12 +4,15 @@ import { Phone, Mail, MessageCircle, MapPin } from "lucide-react"
 import { ContactForm } from "@/components/contact-form"
 import { ContactCard } from "@/components/contact-card"
 import { Navigation } from "@/components/navigation"
+import { EmergencyBanner } from "@/components/emergency-banner"
+import { WhatsAppButton } from "@/components/whatsapp-button"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 
 export default function ContactoPage() {
   return (
     <>
+      <EmergencyBanner />
       <Navigation />
       <main className="min-h-screen px-4 py-8 md:py-16">
         <div className="mx-auto max-w-6xl">
@@ -119,6 +122,7 @@ export default function ContactoPage() {
           }}
         />
       </main>
+      <WhatsAppButton />
     </>
   )
 }

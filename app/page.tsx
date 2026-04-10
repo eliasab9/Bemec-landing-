@@ -1,13 +1,19 @@
 import { Navigation } from "@/components/navigation"
+import { EmergencyBanner } from "@/components/emergency-banner"
+import { WhatsAppButton } from "@/components/whatsapp-button"
+import { QuickQuoteForm } from "@/components/quick-quote-form"
 import { Button } from "@/components/ui/button"
-import { CheckCircle2, Wrench, Zap, Shield } from "lucide-react"
+import { CheckCircle2, Wrench, Zap, Shield, MessageCircle } from "lucide-react"
 import Link from "next/link"
 import { HeroCarousel } from "@/components/hero-carousel"
 import Image from "next/image"
 
+const WHATSAPP_URL = "https://wa.me/542615132147?text=Hola%20BEMEC%2C%20necesito%20una%20cotizaci%C3%B3n"
+
 export default function HomePage() {
   return (
     <>
+      <EmergencyBanner />
       <Navigation />
       <main className="min-h-screen">
         {/* Hero Section */}
@@ -41,6 +47,19 @@ export default function HomePage() {
               Venta, reparación y mantenimiento de motores eléctricos, electrobombas y reductores de velocidad. Más de
               30 años de experiencia respaldando a la industria argentina.
             </p>
+            <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                <Button size="lg" className="bg-[#25D366] text-base font-semibold text-white hover:bg-[#20bd5a]">
+                  <MessageCircle className="mr-2 h-5 w-5" />
+                  Consultar por WhatsApp
+                </Button>
+              </a>
+              <Link href="/nuestros-servicios">
+                <Button size="lg" variant="outline" className="border-white/30 bg-white/10 text-base font-semibold text-white backdrop-blur hover:bg-white/20">
+                  Ver servicios
+                </Button>
+              </Link>
+            </div>
           </div>
         </section>
 
@@ -114,6 +133,23 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* Quick Quote Section */}
+        <section className="border-b border-border px-4 py-12 sm:py-16 md:py-20">
+          <div className="mx-auto max-w-6xl">
+            <h2 className="mb-3 text-center text-2xl font-bold sm:mb-4 sm:text-3xl md:text-4xl">
+              Pedí tu cotización rápida
+            </h2>
+            <p className="mx-auto mb-8 max-w-2xl text-balance text-center text-sm text-muted-foreground sm:mb-12 sm:text-base md:text-lg">
+              Completá el formulario y te contactamos en menos de 24 horas
+            </p>
+            <div className="mx-auto max-w-md">
+              <div className="rounded-xl border border-border bg-card p-6 sm:p-8">
+                <QuickQuoteForm />
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Trust Section */}
         <section className="px-4 py-12 sm:py-16 md:py-20">
           <div className="mx-auto max-w-6xl">
@@ -163,16 +199,24 @@ export default function HomePage() {
 
           <div className="relative z-10 mx-auto max-w-4xl text-center">
             <h2 className="mb-3 text-2xl font-bold text-white sm:mb-4 sm:text-3xl md:text-4xl">
-              ¿Necesitás una Cotización?
+              ¿Necesitás hablar con un técnico?
             </h2>
             <p className="mb-6 text-base text-white/90 sm:mb-8 sm:text-lg">
               Contactanos hoy y recibí asesoramiento personalizado para tu proyecto
             </p>
-            <Link href="/contacto">
-              <Button size="lg" className="text-base font-semibold">
-                Contactar Ahora
-              </Button>
-            </Link>
+            <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                <Button size="lg" className="bg-[#25D366] text-base font-semibold text-white hover:bg-[#20bd5a]">
+                  <MessageCircle className="mr-2 h-5 w-5" />
+                  WhatsApp
+                </Button>
+              </a>
+              <Link href="/contacto">
+                <Button size="lg" className="text-base font-semibold">
+                  Contactar Ahora
+                </Button>
+              </Link>
+            </div>
           </div>
         </section>
 
@@ -189,6 +233,7 @@ export default function HomePage() {
           </Link>
         </footer>
       </main>
+      <WhatsAppButton />
     </>
   )
 }

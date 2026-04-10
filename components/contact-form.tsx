@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Send, CheckCircle2, AlertCircle, Info } from "lucide-react"
+import { Send, CheckCircle2, AlertCircle } from "lucide-react"
 import { submitContactForm } from "@/app/actions"
 
 export function ContactForm() {
@@ -70,7 +70,7 @@ export function ContactForm() {
         </select>
       </div>
 
-      {/* Name and Email Row */}
+      {/* Name and Phone Row */}
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-2">
           <label htmlFor="nombre" className="text-sm font-medium text-muted-foreground">
@@ -88,19 +88,34 @@ export function ContactForm() {
         </div>
 
         <div className="space-y-2">
-          <label htmlFor="email" className="text-sm font-medium text-muted-foreground">
-            Email
+          <label htmlFor="telefono" className="text-sm font-medium text-muted-foreground">
+            Teléfono
           </label>
           <input
-            id="email"
-            name="email"
-            type="email"
+            id="telefono"
+            name="telefono"
+            type="tel"
             required
-            autoComplete="email"
-            placeholder="tu@email.com"
+            autoComplete="tel"
+            placeholder="261 xxx xxxx"
             className="w-full rounded-lg border border-border bg-background px-4 py-3 text-foreground transition-colors placeholder:text-subtle focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
           />
         </div>
+      </div>
+
+      {/* Email (Optional) */}
+      <div className="space-y-2">
+        <label htmlFor="email" className="text-sm font-medium text-muted-foreground">
+          Email <span className="text-muted-foreground/60">(opcional)</span>
+        </label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          placeholder="tu@email.com"
+          className="w-full rounded-lg border border-border bg-background px-4 py-3 text-foreground transition-colors placeholder:text-subtle focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+        />
       </div>
 
       {/* Message Textarea */}
@@ -136,29 +151,23 @@ export function ContactForm() {
       )}
 
       {/* Submit Button */}
-      <div className="space-y-3">
-        <button
-          type="submit"
-          disabled={status === "loading"}
-          className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground transition-all hover:bg-accent active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          {status === "loading" ? (
-            <>
-              <div className="h-5 w-5 animate-spin rounded-full border-2 border-primary-foreground border-t-transparent" />
-              Enviando...
-            </>
-          ) : (
-            <>
-              <Send className="h-5 w-5" />
-              Enviar
-            </>
-          )}
-        </button>
-        <div className="flex items-start gap-2 text-sm text-muted-foreground">
-          <Info className="h-4 w-4 shrink-0 mt-0.5" />
-          <p>Por favor, revisar la casilla de spam con nuestra respuesta</p>
-        </div>
-      </div>
+      <button
+        type="submit"
+        disabled={status === "loading"}
+        className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground transition-all hover:bg-accent active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        {status === "loading" ? (
+          <>
+            <div className="h-5 w-5 animate-spin rounded-full border-2 border-primary-foreground border-t-transparent" />
+            Enviando...
+          </>
+        ) : (
+          <>
+            <Send className="h-5 w-5" />
+            Enviar
+          </>
+        )}
+      </button>
     </form>
   )
 }
