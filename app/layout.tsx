@@ -1,6 +1,7 @@
 import type React from "react"
 import type { Metadata } from "next"
 import Script from "next/script"
+import ChatbotWidget from "./components/ChatbotWidget"
 import { Changa } from "next/font/google"
 import "./globals.css"
 
@@ -57,7 +58,16 @@ export default function RootLayout({
           />
         </noscript>
       </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        {children}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script
+          src="https://backend-production-ac85.up.railway.app/widget/widget.js"
+          data-assistant-id="c319b840-159a-449d-9b06-2b0e14a61055"
+          data-key="aiden_pub_7e9037827d17406dc8aeaa480bb416de"
+          data-position="bottom-right"
+        />
+      </body>
     </html>
   )
 }
