@@ -1,4 +1,6 @@
 import { Navigation } from "@/components/navigation"
+import { EmergencyBanner } from "@/components/emergency-banner"
+import { WhatsAppButton } from "@/components/whatsapp-button"
 import { Button } from "@/components/ui/button"
 import { Target, Users, Award, TrendingUp } from "lucide-react"
 import Link from "next/link"
@@ -28,6 +30,7 @@ export default function QuienesSomosPage() {
 
   return (
     <>
+      <EmergencyBanner />
       <Navigation />
       <main className="min-h-screen">
         {/* Hero Carousel */}
@@ -255,6 +258,7 @@ export default function QuienesSomosPage() {
           </Link>
         </footer>
       </main>
+      <WhatsAppButton />
     </>
   )
 }

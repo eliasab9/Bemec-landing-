@@ -1,4 +1,6 @@
 import { Navigation } from "@/components/navigation"
+import { EmergencyBanner } from "@/components/emergency-banner"
+import { WhatsAppButton } from "@/components/whatsapp-button"
 import { Button } from "@/components/ui/button"
 import { Wrench, Zap, Shield, CheckCircle2, Settings, Package, Clock, Activity, ShoppingCart } from "lucide-react"
 import Link from "next/link"
@@ -29,6 +31,7 @@ export default function NuestrosServiciosPage() {
 
   return (
     <>
+      <EmergencyBanner />
       <Navigation />
       <main className="min-h-screen">
         <HeroCarousel images={carouselImages} />
@@ -337,6 +340,7 @@ export default function NuestrosServiciosPage() {
           </Link>
         </footer>
       </main>
+      <WhatsAppButton />
     </>
   )
 }
