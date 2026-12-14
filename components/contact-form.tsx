@@ -25,6 +25,12 @@ export function ContactForm() {
       console.log("[v0] Server action result:", result)
 
       if (result.success) {
+        // Solo se cuenta como consulta si el correo salió
+        const w = window as any
+        const motivo = formData.get("motivo")
+        w.fbq?.("track", "Lead", { content_category: motivo })
+        w.gtag?.("event", "generate_lead", { method: "formulario", motivo })
+
         setStatus("success")
         setMessage("¡Mensaje enviado! Te responderemos pronto.")
         // Reset form
