@@ -111,6 +111,12 @@ export default function PrivacyPolicyPage() {
                 Nuestro sitio web puede utilizar cookies para mejorar la experiencia del usuario. Puede configurar su
                 navegador para rechazar cookies, aunque esto podría afectar algunas funcionalidades del sitio.
               </p>
+              <p className="mt-3 text-muted-foreground">
+                Utilizamos Google Analytics, el píxel de Meta y LinkedIn Insight Tag para medir las visitas, las
+                consultas y el rendimiento de nuestros anuncios. Estos proveedores pueden usar cookies y recibir datos
+                como las páginas visitadas, el tipo de dispositivo, la dirección IP y, según su configuración, datos de
+                contacto ingresados en el sitio.
+              </p>
             </section>
 
             <section>
