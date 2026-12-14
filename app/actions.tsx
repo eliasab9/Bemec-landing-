@@ -118,6 +118,15 @@ export async function submitContactForm(formData: FormData) {
 
     console.log("[v0] Resend response:", response)
 
+    // Resend no lanza una excepción cuando falla: devuelve el error en la respuesta
+    if (response.error) {
+      console.error("[v0] Resend error:", response.error)
+      return {
+        success: false,
+        error: "No pudimos enviar el mensaje. Escribinos por WhatsApp al +54 261 513 2147.",
+      }
+    }
+
     return {
       success: true,
     }
