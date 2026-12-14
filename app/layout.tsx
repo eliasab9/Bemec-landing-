@@ -84,6 +84,23 @@ export default function RootLayout({
             src="https://www.facebook.com/tr?id=4566607380259879&ev=PageView&noscript=1"
           />
         </noscript>
+        <Script
+          id="google-analytics-src"
+          src="https://www.googletagmanager.com/gtag/js?id=G-MR0BXFT4PK"
+          strategy="afterInteractive"
+        />
+        <Script
+          id="google-analytics"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-MR0BXFT4PK');
+            `,
+          }}
+        />
       </head>
       <body className="antialiased">
         {children}
