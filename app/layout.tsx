@@ -2,6 +2,7 @@ import type React from "react"
 import type { Metadata } from "next"
 import Script from "next/script"
 import ChatbotWidget from "./components/ChatbotWidget"
+import ContactTracking from "./components/ContactTracking"
 import { Changa } from "next/font/google"
 import "./globals.css"
 
@@ -104,6 +105,7 @@ export default function RootLayout({
       </head>
       <body className="antialiased">
         {children}
+        <ContactTracking />
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script
           src="https://backend-production-ac85.up.railway.app/widget/widget.js"
